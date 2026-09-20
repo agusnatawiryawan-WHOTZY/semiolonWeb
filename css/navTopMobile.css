@@ -1,0 +1,39 @@
+.container__navMobileTop{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.126);
+    padding: .5rem 1rem;
+}
+#navTopMobile{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.container__logoMobileTopNav{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+.container__logoMobileTopNav img{
+    width: 3rem;
+    height: auto;
+}
+.namaLogo h3{
+    font-family: var(--font-logo);
+}
+.namaLogo p{
+    color: rgba(0, 0, 0, 0.409);
+    font-size: var(--fs-sm);
+}
+.btnToProfilMobile {
+    background: none;
+    border: none;
+}
+.btnToProfilMobile img{
+    width: 3rem;
+    height: auto;
+}

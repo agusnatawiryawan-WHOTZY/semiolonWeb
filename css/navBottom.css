@@ -1,0 +1,39 @@
+.container__navMobile{
+    position: fixed;
+    bottom: .8rem;
+    background-color:  rgba(248, 250, 255, .5);
+    backdrop-filter: blur(50px);
+    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.203);
+    border-radius: .5rem;
+    padding: .2rem 1rem;
+    right: clamp(.2rem,10vw,1rem);
+    left: clamp(.2rem,10vw,1rem);
+    overflow-x: scroll;
+    z-index: 999;
+}
+.buttonNavMobile{
+    padding: .5rem;
+    border-radius: 10rem;
+    transform: translateY(0);
+    transition: all .2s ease-in-out;
+    background: none;
+    color: var(--text-muted);
+    border: none;
+}
+.buttonNavMobile:hover{
+    transform: translateY(-5px);
+    color: var(--primary-950);
+}
+.buttonNavMobile .material-symbols-rounded{
+    font-size: var(--fs-2xl);
+}
+.buttonNavMobile h4{
+    font-size: var(--fs-xxs);
+}
+.container__navMobile ul{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    list-style: none;
+}

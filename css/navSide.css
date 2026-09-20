@@ -1,0 +1,111 @@
+#navDesktop{
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    min-width: 17rem;
+    max-width: 17rem;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var( --bg-soft);
+    padding: .8rem;
+    overflow-y: scroll;
+    gap: 7rem;
+    box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.075);
+    z-index: 999;
+}
+
+.container__logo{
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom:1px solid rgba(0, 0, 0, 0.148) ;
+}
+.container__logo .namaLogo h3{
+    font-family: var(--font-logo);
+}
+.container__logo .namaLogo p{
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+.container__logo img{
+    width:4rem;
+    height:4rem;
+}
+
+#deksMainNav ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+#deksMainNav ul li h5{
+    font-size: var(--fs-xs);
+    letter-spacing: .5px;
+    color: rgba(0, 0, 0, 0.7);
+}
+.buttonNavDeks{
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: .5rem;
+    gap: .8rem;
+    transition: all .3s ease-in-out;
+}
+/* .buttonNavDeks:hover{
+    border-left: 2px solid  rgba(53, 100, 222, 1);
+    background-color:rgba(53, 100, 222, .1);
+    color: var(--bg-primary);
+} */
+.buttonNavDeks .material-symbols-rounded{
+    font-weight: 350;
+}
+.buttonNavDeks h4{
+    font-weight: 500;
+}
+.buttonNavProfil{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border: 1px solid rgba(0, 0, 0, 0.098);
+    border-radius: .5rem;
+    padding: .5rem;
+    background: none;
+    background-color: rgba(53, 100, 222, .09);
+}
+.container__identitasAdmin{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.container__identitasAdmin h4{
+    font-weight: 600;
+    font-size: var(--fs-sm);
+}
+.container__identitasAdmin p{
+    font-weight: 500;
+    font-size: var(--fs-xs);
+}
+.container__navDeksBot{
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.148);
+    padding-top: .5rem;
+}
+.buttonNavProfil img{
+    width:3rem;
+    height: auto;
+}
+
+.buttonNavDeks.deksNavActive{
+    border-left: 2px solid  rgba(53, 100, 222, 1);
+    background-color:rgba(53, 100, 222, .1);
+    color: var(--bg-primary);
+}
