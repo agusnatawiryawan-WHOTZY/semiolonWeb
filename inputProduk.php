@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -235,6 +234,10 @@
                 el: '.swiper-scrollbar',
             },
         });
+        const backToProduk = document.getElementById('backToProduk')
+        backToProduk.addEventListener('click',()=>{
+            window.location.href='layananSemicolon.php'
+        })
         const btnKategori = document.querySelectorAll('.buttonNavJenisLayanan')
         btnKategori[swiper.activeIndex].style.backgroundColor = 'white'
         btnKategori.forEach((btn, i) => {
