@@ -1,3 +1,11 @@
+<?php
+require 'functions/fetchData.php';
+$dataLayanan = ambilData('layanan_semicolon', NULL);
+if (isset($_POST['buttonFilter'])) {
+    $dataLayanan = ambilData('layanan_semicolon', $_POST['buttonFilter']);
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,154 +28,203 @@
 </head>
 
 <body>
-    <section id="katalogLayanan">
+    <form action="layananSemicolon.php" method="POST">
+        <section id="katalogLayanan">
 
-        <?php include 'layout/navSide.php' ?>
-        <?php include 'layout/navTopMobile.php' ?>
+            <?php include 'layout/navSide.php' ?>
+            <?php include 'layout/navTopMobile.php' ?>
 
-        <div class="container__rigthLayanan">
-            <div class="container__headLayanan">
-                <div class="container__judulLayanan">
-                    <div class="container__contentJudul">
-                        <h2>Produk & Layanan</h2>
-                        <p>Kelola produk dan layanan yang tersedia di Unit Produksi Semicolon.</p>
-                    </div>
-                    <button type="submit" name="tambahLayananBtn" id="tambahLayananBtn">
-                        <span class="material-symbols-rounded">
-                            add_2
-                        </span>
-                        <h4>Tambah Layanan</h4>
-                    </button>
-                </div>
-                <div class="container__navLayanan">
-                    <div class="container__flexSearchBtn">
-                        <button type="submit" id="searchDataBtn" name="searchDataBtn">
+            <div class="container__rigthLayanan">
+                <div class="container__headLayanan">
+                    <div class="container__judulLayanan">
+                        <div class="container__contentJudul">
+                            <h2>Produk & Layanan</h2>
+                            <p>Kelola produk dan layanan yang tersedia di Unit Produksi Semicolon.</p>
+                        </div>
+                        <button type="submit" name="tambahLayananBtn" id="tambahLayananBtn">
                             <span class="material-symbols-rounded">
-                                search
+                                add_2
                             </span>
+                            <h4>Tambah Layanan</h4>
                         </button>
-                        <input type="search" name="searchDataInput" id="searchDataInput" placeholder="Cari produk dan layanan...">
                     </div>
-                    <ul>
-                        <li>
-                            <button type="submit" name="semuaLayananFilter" id="semuaLayananFilter" class="buttonFilter">
-                                Semua
-                                <div class="container__jumlahData">
-                                    <h4>10</h4>
-                                </div>
+                    <div class="container__navLayanan">
+                        <div class="container__flexSearchBtn">
+                            <button type="submit" id="searchDataBtn" name="searchDataBtn">
+                                <span class="material-symbols-rounded">
+                                    search
+                                </span>
                             </button>
+                            <input type="search" name="searchDataInput" id="searchDataInput" placeholder="Cari produk dan layanan...">
+                        </div>
+                        <ul>
+                            <li>
+                                <button type="submit" name="semuaLayananFilter" id="semuaLayananFilter" class="buttonFilter">
+                                    Semua
+                                    <div class="container__jumlahData">
+                                        <h4>10</h4>
+                                    </div>
+                                </button>
 
-                        </li>
-                        <li>
-                            <button type="submit" name="LayananJasaFilter" id="LayananJasaFilter" class="buttonFilter">
-                                Jasa
-                                <div class="container__jumlahData">
-                                    <h4>10</h4>
-                                </div>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="submit" name="LayananBarangFilter" id="LayananBarangFilter" class="buttonFilter">
-                                Produk
-                            </button>
-                        </li>
-                        <li>
-                            <select name="filterSortirData" id="filterSortirData" class="selectFilter">
-                                <option value="namaA-Z">
-                                    Nama A-Z
-                                </option>
-                                <option value="namaZ-A">
-                                    Nama Z-A
-                                </option>
-                                <option value="hargaTerendah">Harga Terendah</option>
-                                <option value="hargaTertinggi">
-                                    Harga Tertinggi
-                                </option>
-                                <option value="terbaru">
-                                    Terbaru
-                                </option>
-                                <option value="terlama">
-                                    Terlama
-                                </option>
-                            </select>
-                        </li>
-                    </ul>
+                            </li>
+                            <li>
+                                <button type="submit" name="LayananJasaFilter" id="LayananJasaFilter" class="buttonFilter" value="jasa">
+                                    Jasa
+                                    <div class="container__jumlahData">
+                                        <h4>10</h4>
+                                    </div>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="submit" name="LayananBarangFilter" id="LayananBarangFilter" class="buttonFilter" value="produk">
+                                    Produk
+                                </button>
+                            </li>
+                            <li>
+                                <select name="filterSortirData" id="filterSortirData" class="selectFilter">
+                                    <option value="namaA-Z">
+                                        Nama A-Z
+                                    </option>
+                                    <option value="namaZ-A">
+                                        Nama Z-A
+                                    </option>
+                                    <option value="hargaTerendah">Harga Terendah</option>
+                                    <option value="hargaTertinggi">
+                                        Harga Tertinggi
+                                    </option>
+                                    <option value="terbaru">
+                                        Terbaru
+                                    </option>
+                                    <option value="terlama">
+                                        Terlama
+                                    </option>
+                                </select>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="container__mainLayanan">
+                    <div class="container__overFlowTable">
+                        <table id="layananTable">
+                            <tr>
+                                <th>
+                                    Foto(Barang)
+                                </th>
+                                <th colspan="2">
+                                    Nama
+                                </th>
+                                <th>
+                                    Tipe
+                                </th>
+                                <th>
+                                    Satuan
+                                </th>
+                                <th>
+                                    Harga Satuan
+                                </th>
+                                <th>
+                                    Stok(Barang)
+                                </th>
+                                <th>
+                                    Aksi
+                                </th>
+                            </tr>
+                            <?php if (empty($dataLayanan)): ?>
+                                <tr>
+                                    <td colspan="8">
+                                        <div class="container__nullData">
+                                            <span class="material-symbols-rounded logoNull">
+                                                text_ad
+                                            </span>
+                                            <h4 class="judulContainerNull">
+                                                Belum ada produk atau layanan
+                                            </h4>
+                                            <p>
+                                                Tambahkan produk atau layanan pertama untuk mulai <br> mengelola katalog Semicolon.
+                                            </p>
+                                            <button type="submit" name="tambahLayananBtn" id="tambahLayananBtn">
+                                                <span class="material-symbols-rounded">
+                                                    add_2
+                                                </span>
+                                                <h4>Tambah Layanan</h4>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php else: ?>
+                                <?php foreach ($dataLayanan as $dataL): ?>
+                                    <tr>
+                                        <td>
+                                            <?php if (isset($dataL['foto_layanan'])): ?>
+                                                <img src="uploads/<?php $dataL['foto_layanan'] ?>" alt="Foto Barang">
+                                            <?php else: ?>
+                                                <img src="assets/pp__illustrasi-register-removebg-preview.png" alt="Foto Barang">
+                                            <?php endif; ?>
+                                        </td>
+                                        <td colspan="2" class="tdBold">
+                                            <?= $dataL['nama_layanan'] ?>
+                                        </td>
+                                        <td>
+                                            <?= $dataL['tipe'] ?>
+                                        </td>
+                                        <td>
+                                            <?= $dataL['satuan_layanan'] ?>
+                                        </td>
+                                        <td class="tdBold">
+                                            Rp<?= $dataL['harga_layanan'] ?>
+                                        </td>
+                                        <td>
+                                            <?= $dataL['stok_layanan'] ?>
+                                        </td>
+                                        <td class="aksiForData">
+                                            <button type="submit" id="buttonDetailLayanan" name="buttonDetailLayanan" class="buttonAksi" value="<?= $dataL['id_layanan'] ?>">
+                                                <span class="material-symbols-rounded">
+                                                    visibility
+                                                </span>
+                                            </button>
+                                            <button type="submit" id="buttonEditLayanan" name="buttonEditLayanan" class="buttonAksi tdBold" value="<?= $dataL['id_layanan'] ?>">
+                                                <span class="material-symbols-rounded">
+                                                    edit
+                                                </span>
+                                            </button>
+                                            <button type="submit" id="btnHapusLayanan" name="btnHapusLayanan" class="buttonAksi" value="<?= $dataL['id_layanan'] ?>">
+                                                <span class="material-symbols-rounded">
+                                                    delete
+                                                </span>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </table>
+                    </div>
+
+                    <div class="container__pagination">
+                        <div class="container__paginationLeft">
+                            <h4 class="jumlahHalaman">Halaman <b>1</b> dari <b>4</b></h4>
+                        </div>
+                        <ul class="container__paginationRigth">
+                            <li>1</li>
+                            <li>2</li>
+                            <li>3</li>
+                            <li>...</li>
+                            <li>5</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-
-            <div class="container__mainLayanan">
-                <table id="layananTable">
-                    <tr>
-                        <th>
-                            Foto(Barang)
-                        </th>
-                        <th colspan="2">
-                            Nama
-                        </th>
-                        <th>
-                            Tipe
-                        </th>
-                        <th>
-                            Satuan
-                        </th>
-                        <th>
-                            Harga Satuan
-                        </th>
-                        <th>
-                            Stok(Barang)
-                        </th>
-                        <th>
-                            Aksi
-                        </th>
-                    </tr>
-                    <tr>
-                        <td>
-                            <img src="assets/pp__illustrasi-register-removebg-preview.png" alt="Foto Barang">
-                        </td>
-                        <td colspan="2">
-                            Print Hitam Putih
-                        </td>
-                        <td>
-                            Jasa
-                        </td>
-                        <td>
-                            Lembar
-                        </td>
-                        <td>
-                            Rp500
-                        </td>
-                        <td>
-                            1
-                        </td>
-                        <td class="aksiForData">
-                            <span class="material-symbols-rounded">
-                                visibility
-                            </span>
-                            <span class="material-symbols-rounded">
-                                edit
-                            </span>
-                            <span class="material-symbols-rounded">
-                                delete
-                            </span>
-                        </td>
-                    </tr>
-                </table>
-                <div class="container__pagination">
-                    <div class="container__paginationLeft">
-                        <h4 class="jumlahHalaman">Halaman 1 dari 4</h4>
-                    </div>
-                    <ul class="container__paginationRigth">
-                        <li>1</li>
-                        <li>2</li>
-                        <li>3</li>
-                        <li>...</li>
-                        <li>5</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <?php include 'layout/navBottom.php' ?>
-    </section>
+            <?php include 'layout/navBottom.php' ?>
+        </section>
+    </form>
+    <script>
+        const btnInsertData = document.querySelectorAll('#tambahLayananBtn')
+        btnInsertData.forEach((btnIn) => {
+            btnIn.addEventListener('click', () => {
+                window.location.href = 'inputProduk.php'
+            })
+        })
+    </script>
 </body>
 
 </html>
