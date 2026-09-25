@@ -1,5 +1,13 @@
+<?php
+require 'functions/fetchData.php';
+if(isset($_POST['btnTambahLayanan'])){
+    $inputQuery= insertData('layanan_semicolon',$_POST,$_FILES['fotoBarangFile']);
+    echo $inputQuery;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +29,7 @@
 
 <body>
 
-<?php include 'layout/navTopMobile.php';?>
+    <?php include 'layout/navTopMobile.php'; ?>
     <section id="inputProduk">
         <?php include 'layout/navSide.php' ?>
         <div class="container__inputProdukRigth">
@@ -55,10 +63,11 @@
                     </button>
                 </div>
 
-                <form action="inputProduk.php">
+                <form action="inputProduk.php" enctype="multipart/form-data">
                     <div class="swiper inputBarangSwiper">
 
                         <div class="swiper-wrapper inputBarangWrapper">
+                            <!-- SWIPER JASA INPUT-->
                             <div class="swiper-slide">
                                 <div class="container__styleForm">
                                     <label for="namaLayananJasa" class="labelLayanan">
@@ -67,7 +76,7 @@
                                             asterisk
                                         </span>
                                     </label>
-                                    <input type="text" class="inputLayanan" id="namaLayananJasa" placeholder="Contoh: Print Dokumen" value="" required>
+                                    <input type="text" class="inputLayanan" id="namaLayananJasa" name="namaLayanan" placeholder="Contoh: Print Dokumen" value="">
                                     <div class="containerPilihanLayananJasa">
                                         <h4>Rekomendasi: </h4>
                                         <button type="button" class="pilihanLayananJasa" id="printHitamPutih" value="Print Hitam Putih">
@@ -99,7 +108,7 @@
                                                     asterisk
                                                 </span>
                                             </label>
-                                            <select name="tipeBarang&Jasa" id="tipeBarang&Jasa" required>
+                                            <select name="tipeBarang&Jasa" id="tipeBarang&Jasa">
                                                 <option value="jasa">Jasa</option>
                                                 <option value="produk">Produk</option>
                                             </select>
@@ -112,7 +121,7 @@
                                                     asterisk
                                                 </span>
                                             </label>
-                                            <select name="satuanBarang" id="satuanBarang" required>
+                                            <select name="satuanLayanan" id="satuanBarang">
                                                 <option value="lembar">Lembar</option>
                                                 <option value="rim">Rim</option>
                                                 <option value="halaman">Halaman</option>
@@ -132,13 +141,22 @@
                                         <button class="labelRp">
                                             Rp
                                         </button>
-                                        <input type="text" class="inputLayanan inputHarga" id="hargaLayananJasa" required>
+                                        <input type="text" class="inputLayanan inputHarga" id="hargaLayananJasa" name="hargaLayanan">
                                     </div>
+
+                                    <label for="stokAwalBarang">
+                                        Stok Awal
+                                        <span class="material-symbols-rounded">
+                                            asterisk
+                                        </span>
+                                    </label>
+                                    <input type="number" min="1" class="inputLayanan" id="inputLayananStok" name="inputLayananStok">
 
                                 </div>
 
                             </div>
 
+                            <!-- SWIPER SLIDE BARANG -->
                             <div class="swiper-slide">
                                 <div class="container__styleForm">
                                     <label for="namaBarang" class="labelLayanan">
@@ -147,7 +165,7 @@
                                             asterisk
                                         </span>
                                     </label>
-                                    <input type="text" class="inputLayanan" id="namaBarang" placeholder="Contoh: Pulpen Snowmen" required>
+                                    <input type="text" class="inputLayanan" id="namaBarang" name="namaLayanan" placeholder="Contoh: Pulpen Snowmen">
 
                                     <label for="hargaLayananBarang" class="labelLayanan">
                                         Harga Jual
@@ -159,7 +177,7 @@
                                         <button class="labelRp">
                                             Rp
                                         </button>
-                                        <input type="text" class="inputLayanan inputHarga" id="hargaLayananBarang" required>
+                                        <input type="text" class="inputLayanan inputHarga" id="hargaLayananBarang" name="hargaLayanan">
                                     </div>
 
                                     <div class="container__flexInput" id="inputBarangFlex">
@@ -170,7 +188,7 @@
                                                     asterisk
                                                 </span>
                                             </label>
-                                            <input type="number" min="1" required class="inputLayanan">
+                                            <input type="number" min="1" class="inputLayanan" id="inputLayananStok" name="inputLayananStok">
                                         </div>
 
                                         <div class="container__inputFlexContent">
@@ -180,7 +198,7 @@
                                                     asterisk
                                                 </span>
                                             </label>
-                                            <select name="satuanBarang" id="satuanBarang" required>
+                                            <select name="satuanLayanan" id="satuanBarang">
                                                 <option value="pcs">Pcs</option>
                                                 <option value="unit">Unit</option>
                                                 <option value="box">Box</option>
@@ -197,7 +215,7 @@
                                             asterisk
                                         </span>
                                     </label>
-                                    <select name="tipeBarang&Jasa" id="tipeBarang&Jasa" required>
+                                    <select name="tipeBarang&Jasa" id="tipeBarang&Jasa">
                                         <option value="jasa">Jasa</option>
                                         <option value="produk">Produk</option>
                                     </select>
@@ -205,17 +223,17 @@
                                     <label for="fotoBarang">
                                         Foto Barang
                                     </label>
-                                    <input type="file" class="inputLayanan" id="fotoBarangFile">
+                                    <input type="file" class="inputLayanan" id="fotoBarangFile" name="fotoBarangFile">
 
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="container__btnSubmit">
-                        <button type="submit" id="btnBatalTambah" class="buttonToSubmitLayanan">
+                        <button type="reset" id="btnBatalTambah" class="buttonToSubmitLayanan">
                             Batal
                         </button>
-                        <button type="submit" id="btnTambahLayanan" class="buttonToSubmitLayanan">
+                        <button type="submit" id="btnTambahLayanan" name="btnTambahLayanan" class="buttonToSubmitLayanan">
                             <span class="material-symbols-rounded">
                                 save
                             </span>
@@ -235,8 +253,8 @@
             },
         });
         const backToProduk = document.getElementById('backToProduk')
-        backToProduk.addEventListener('click',()=>{
-            window.location.href='layananSemicolon.php'
+        backToProduk.addEventListener('click', () => {
+            window.location.href = 'layananSemicolon.php'
         })
         const btnKategori = document.querySelectorAll('.buttonNavJenisLayanan')
         btnKategori[swiper.activeIndex].style.backgroundColor = 'white'
@@ -250,16 +268,17 @@
             })
         })
         const inputNamaLayanan = document.getElementById('namaLayananJasa')
-        const btnPilihJenisJasa =document.querySelectorAll('.pilihanLayananJasa')
+        const btnPilihJenisJasa = document.querySelectorAll('.pilihanLayananJasa')
         const inputHarga = document.querySelectorAll('.inputHarga')
-        inputHarga.forEach((inputH)=>{
-            inputH.addEventListener('input',()=>{
+        inputHarga.forEach((inputH) => {
+            inputH.addEventListener('input', () => {
                 inputH.value = inputH.value.replace(/[^\d]/g, '')
             })
         })
-        btnPilihJenisJasa.forEach((btnJasa,i)=>{
-            btnJasa.addEventListener('click',()=>{
+        btnPilihJenisJasa.forEach((btnJasa, i) => {
+            btnJasa.addEventListener('click', () => {
                 inputNamaLayanan.value = btnJasa.value
+                inputNamaLayanan.textContent=btnJasa.value
             })
         })
     </script>

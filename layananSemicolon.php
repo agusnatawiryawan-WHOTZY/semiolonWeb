@@ -4,29 +4,33 @@ $dataLayanan = ambilData('layanan_semicolon', NULL);
 if (isset($_POST['buttonFilter'])) {
     $dataLayanan = ambilData('layanan_semicolon', $_POST['buttonFilter']);
 }
-?>
+if(isset($_POST['tambahLayananBtn'])){
+    header('location:inputProduk.php');
+}
+$dataProduk= ambilData('layanan_semicolon', 'produk');
+$dataJasa =ambilData('layanan_semicolon', 'jasa');
 
+$jumlahDataAll= count($dataLayanan);
+$jumlahDataJasa= count($dataJasa);
+$jumlahDataProduk= count($dataProduk);
+
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
     <title>Document</title>
     <link rel="stylesheet" href="css/navSide.css">
     <link rel="stylesheet" href="css/navBottom.css">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navTopMobile.css">
     <link rel="stylesheet" href="css/layanan.css">
-    <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 </head>
-
 <body>
     <form action="layananSemicolon.php" method="POST">
         <section id="katalogLayanan">
@@ -62,22 +66,24 @@ if (isset($_POST['buttonFilter'])) {
                                 <button type="submit" name="semuaLayananFilter" id="semuaLayananFilter" class="buttonFilter">
                                     Semua
                                     <div class="container__jumlahData">
-                                        <h4>10</h4>
+                                        <h4><?= $jumlahDataAll ?></h4>
                                     </div>
                                 </button>
-
                             </li>
                             <li>
                                 <button type="submit" name="LayananJasaFilter" id="LayananJasaFilter" class="buttonFilter" value="jasa">
                                     Jasa
                                     <div class="container__jumlahData">
-                                        <h4>10</h4>
+                                        <h4><?= $jumlahDataJasa ?></h4>
                                     </div>
                                 </button>
                             </li>
                             <li>
                                 <button type="submit" name="LayananBarangFilter" id="LayananBarangFilter" class="buttonFilter" value="produk">
                                     Produk
+                                      <div class="container__jumlahData">
+                                        <h4><?= $jumlahDataProduk ?></h4>
+                                    </div>
                                 </button>
                             </li>
                             <li>
@@ -221,10 +227,9 @@ if (isset($_POST['buttonFilter'])) {
         const btnInsertData = document.querySelectorAll('#tambahLayananBtn')
         btnInsertData.forEach((btnIn) => {
             btnIn.addEventListener('click', () => {
-                window.location.href = 'inputProduk.php'
+                window.location.href='inputProduk.php'
             })
         })
     </script>
 </body>
-
 </html>
