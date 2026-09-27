@@ -1,9 +1,10 @@
 <?php
 require 'functions/fetchData.php';
-if(isset($_POST['btnTambahLayanan'])){
-    $inputQuery= insertData('layanan_semicolon',$_POST,$_FILES['fotoBarangFile']);
+if (isset($_POST['btnTambahLayanan'])) {
+    $inputQuery = insertData('layanan_semicolon', $_POST, NULL);
     echo $inputQuery;
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,41 +30,43 @@ if(isset($_POST['btnTambahLayanan'])){
 
 <body>
 
-    <?php include 'layout/navTopMobile.php'; ?>
-    <section id="inputProduk">
-        <?php include 'layout/navSide.php' ?>
-        <div class="container__inputProdukRigth">
-            <div class="container__headerInputRigth">
-                <div class="container__textHeaderRigth">
-                    <h2>Tambah Layanan</h2>
-                    <p>Tambahkan layanan baru yang tersedia di Unit Produksi Semicolon.</p>
-                </div>
-                <button type="button" id="backToProduk" class="backBtn">
-                    <span class="material-symbols-rounded">
-                        arrow_back_ios
-                    </span>
-                    Kembali
-                </button>
-            </div>
-            <div class="container__form">
-                <h4 class="subheadForm">JENIS LAYANAN</h4>
-                <div class="container__formBtn">
-                    <button id="jasa" class="buttonNavJenisLayanan">
+    <form action="inputProduk.php" method="POST" enctype="multipart/form-data">
+        <?php include 'layout/navTopMobile.php'; ?>
+        <section id="inputProduk">
+            <?php include 'layout/navSide.php' ?>
+            <div class="container__inputProdukRigth">
+                <div class="container__headerInputRigth">
+                    <div class="container__textHeaderRigth">
+                        <h2>Tambah Layanan</h2>
+                        <p>Tambahkan layanan baru yang tersedia di Unit Produksi Semicolon.</p>
+                    </div>
+                    <button type="button" id="backToProduk" class="backBtn">
                         <span class="material-symbols-rounded">
-                            assignment
+                            arrow_back_ios
                         </span>
-                        Jasa
-                    </button>
-
-                    <button id="barang" class="buttonNavJenisLayanan">
-                        <span class="material-symbols-rounded">
-                            box
-                        </span>
-                        Barang
+                        Kembali
                     </button>
                 </div>
+                <div class="container__form">
+                    <h4 class="subheadForm">JENIS LAYANAN</h4>
+                    <div class="container__formBtn">
+                        <button type="button" name="jasaInputNav" id="jasa" class="buttonNavJenisLayanan">
+                            <span class="material-symbols-rounded">
+                                assignment
+                            </span>
+                            Jasa
+                        </button>
 
-                <form action="inputProduk.php" enctype="multipart/form-data">
+                        <button type="button" name="barangInputNav" id="barang" class="buttonNavJenisLayanan">
+                            <span class="material-symbols-rounded">
+                                box
+                            </span>
+                            Barang
+                        </button>
+                    </div>
+
+
+
                     <div class="swiper inputBarangSwiper">
 
                         <div class="swiper-wrapper inputBarangWrapper">
@@ -76,7 +79,7 @@ if(isset($_POST['btnTambahLayanan'])){
                                             asterisk
                                         </span>
                                     </label>
-                                    <input type="text" class="inputLayanan" id="namaLayananJasa" name="namaLayanan" placeholder="Contoh: Print Dokumen" value="">
+                                    <input type="text" class="inputLayanan" id="namaLayananJasa" name="namaLayanan" placeholder="Contoh: Print Dokumen">
                                     <div class="containerPilihanLayananJasa">
                                         <h4>Rekomendasi: </h4>
                                         <button type="button" class="pilihanLayananJasa" id="printHitamPutih" value="Print Hitam Putih">
@@ -240,16 +243,20 @@ if(isset($_POST['btnTambahLayanan'])){
                             Tambah Layanan
                         </button>
                     </div>
-                </form>
+
+                </div>
             </div>
-        </div>
-        <?php include 'layout/navBottom.php' ?>
+            <?php include 'layout/navBottom.php' ?>
+    </form>
     </section>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script>
         const swiper = new Swiper('.swiper', {
+            loop: false,
+            allowTouchMove: false,
             scrollbar: {
                 el: '.swiper-scrollbar',
+                draggable: false
             },
         });
         const backToProduk = document.getElementById('backToProduk')
@@ -264,7 +271,8 @@ if(isset($_POST['btnTambahLayanan'])){
             })
             swiper.on('slideChange', () => {
                 btn.style.backgroundColor = 'rgba(63, 63, 63, 0.037)'
-                btnKategori[swiper.realIndex].style.backgroundColor = 'white'
+                btnKategori[swiper.activeIndex].style.backgroundColor = 'white'
+                        console.log(swiper.activeIndex)
             })
         })
         const inputNamaLayanan = document.getElementById('namaLayananJasa')
@@ -278,7 +286,7 @@ if(isset($_POST['btnTambahLayanan'])){
         btnPilihJenisJasa.forEach((btnJasa, i) => {
             btnJasa.addEventListener('click', () => {
                 inputNamaLayanan.value = btnJasa.value
-                inputNamaLayanan.textContent=btnJasa.value
+                inputNamaLayanan.textContent = btnJasa.value
             })
         })
     </script>

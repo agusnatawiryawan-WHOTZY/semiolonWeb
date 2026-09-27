@@ -1,5 +1,5 @@
 <?php
-$conn = mysqli_connect('localhost', 'root', NULL, 'semicolon_project');
+$conn = mysqli_connect('localhost', 'root', '', 'semicolon_project');
 function ambilData($tabel, $keyword)
 {
     global $conn;
@@ -30,11 +30,10 @@ function insertData($tabel, $data, $files)
     $satuanLayanan = $data['satuanLayanan'];
     $hargaLayanan = $data['hargaLayanan'];
     $stokLayanan = $data['inputLayananStok'];
-    $files = $_FILES['fotoBarangFile'];
 
-    $query = '';
 
-    if (!empty($files)) {
+    if (isset($files)) {
+        $files = $_FILES['fotoBarangFile'];
         if ($files['type'] !== 'image/jpg' && $files['type'] !== 'image/jpeg' && $files['type'] !== 'image/png') {
             $message = '
             <script>
@@ -52,22 +51,29 @@ function insertData($tabel, $data, $files)
             $fotoDirect = 'uploads/' . $fotoRealName;
             $fotoUploads = move_uploaded_file($files['tmp_name'], $fotoDirect);
             $query = "INSERT INTO {$tabel} VALUES(NULL,'$namaLayanan','$hargaLayanan',NULL,'$tipeLayanan','$fotoRealName','$satuanLayanan','$stokLayanan')";
+            $result = mysqli_query($conn, $query);
+            $message = "
+    <script>
+    alert('Data Barang berhasil dimasukkan')
+    </script>";
         }
     } else {
-        $query = "INSERT INTO {$tabel} VALUES(NULL,'$namaLayanan','$hargaLayanan',NULL,'$tipeLayanan',NULL,'$satuanLayanan','$stokLayanan')";
-    }
-    if (mysqli_affected_rows($conn) >= 0) {
+        $query = "INSERT INTO {$tabel} VALUES(NULL,'{$namaLayanan}','{$hargaLayanan}',NULL,'{$tipeLayanan}',NULL,'{$satuanLayanan}','{$stokLayanan}')";
+        $result = mysqli_query($conn, $query);
         $message = "
     <script>
-    alert('Data berhasil dimasukkan')
+    alert('Data layanan berhasil dimasukkan')
     </script>";
     }
-    else{
-        $message ="
-        <script>
-        alert('Data Gagal dimasukkan')
-        </script>
-        ";
-    }
+
+    // if (mysqli_affected_rows($conn) >= 0) {
+
+    // } else {
+    //     $message = "
+    //     <script>
+    //     alert('Data Gagal dimasukkan')
+    //     </script>
+    //     ";
+    // }
     return $message;
 }
