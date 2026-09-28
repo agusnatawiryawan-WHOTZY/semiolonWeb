@@ -1,7 +1,12 @@
 <?php
 require 'functions/fetchData.php';
+  $inputQuery='';
 if (isset($_POST['btnTambahLayanan'])) {
-    $inputQuery = insertData('layanan_semicolon', $_POST, NULL);
+    if ($_FILES['fotoBarangFile']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $inputQuery = insertData('layanan_semicolon', $_POST, $_FILES['fotoBarangFile']);
+    } else {
+        $inputQuery = insertData('layanan_semicolon', $_POST, NULL);
+    }
     echo $inputQuery;
 }
 
@@ -263,6 +268,25 @@ if (isset($_POST['btnTambahLayanan'])) {
         backToProduk.addEventListener('click', () => {
             window.location.href = 'layananSemicolon.php'
         })
+
+
+        function disabledInput() {
+            const slides = document.querySelectorAll('.swiper-slide')
+            slides.forEach((slide, index) => {
+                if (slides[index] !== slides[swiper.activeIndex]) {
+                    const inputs = slides[index].querySelectorAll('input')
+                    inputs.forEach((inpt) => {
+                        inpt.disabled = true
+                    })
+                } else {
+                    const inputsAktif = slide.querySelectorAll('input')
+                    inputsAktif.forEach((inp) => {
+                        inp.disabled = false
+                    })
+                }
+            })
+        }
+        disabledInput()
         const btnKategori = document.querySelectorAll('.buttonNavJenisLayanan')
         btnKategori[swiper.activeIndex].style.backgroundColor = 'white'
         btnKategori.forEach((btn, i) => {
@@ -272,7 +296,7 @@ if (isset($_POST['btnTambahLayanan'])) {
             swiper.on('slideChange', () => {
                 btn.style.backgroundColor = 'rgba(63, 63, 63, 0.037)'
                 btnKategori[swiper.activeIndex].style.backgroundColor = 'white'
-                        console.log(swiper.activeIndex)
+                disabledInput()
             })
         })
         const inputNamaLayanan = document.getElementById('namaLayananJasa')

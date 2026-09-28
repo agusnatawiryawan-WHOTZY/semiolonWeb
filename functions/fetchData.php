@@ -65,15 +65,5 @@ function insertData($tabel, $data, $files)
     alert('Data layanan berhasil dimasukkan')
     </script>";
     }
-
-    // if (mysqli_affected_rows($conn) >= 0) {
-
-    // } else {
-    //     $message = "
-    //     <script>
-    //     alert('Data Gagal dimasukkan')
-    //     </script>
-    //     ";
-    // }
     return $message;
 }
