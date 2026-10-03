@@ -2,7 +2,7 @@
 require 'functions/fetchData.php';
   $inputQuery='';
 if (isset($_POST['btnTambahLayanan'])) {
-    if ($_FILES['fotoBarangFile']['error'] !== UPLOAD_ERR_NO_FILE) {
+    if (isset($_FILES['fotoBarangFile'])) {
         $inputQuery = insertData('layanan_semicolon', $_POST, $_FILES['fotoBarangFile']);
     } else {
         $inputQuery = insertData('layanan_semicolon', $_POST, NULL);

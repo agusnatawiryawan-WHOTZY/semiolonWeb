@@ -1,22 +1,33 @@
 <?php
 require 'functions/fetchData.php';
-$dataLayanan = ambilData('layanan_semicolon', NULL);
-if (isset($_POST['buttonFilter'])) {
-    $dataLayanan = ambilData('layanan_semicolon', $_POST['buttonFilter']);
+$dataLayanan =ambilData('layanan_semicolon', NULL);
+if (isset($_POST['btnFilter'])) {
+    $dataLayanan = ambilData('layanan_semicolon', $_POST['btnFilter']);
 }
-if(isset($_POST['tambahLayananBtn'])){
+if (isset($_POST['tambahLayananBtn'])) {
     header('location:inputProduk.php');
 }
-$dataProduk= ambilData('layanan_semicolon', 'produk');
-$dataJasa =ambilData('layanan_semicolon', 'jasa');
+if (isset($_POST['searchDataBtn'])) {
+    $keywordSearch = $_POST['searchDataInput'];
+    $dataLayanan = searchData('layanan_semicolon', $keywordSearch);
+}
+if (isset($_POST['btnHapusLayanan'])) {
+    $deleteData = deleteData('layanan_semicolon', $_POST['btnHapusLayanan']);
+    $dataLayanan =ambilData('layanan_semicolon', NULL);
+    echo $deleteData;
+}
+$dataProduk = ambilData('layanan_semicolon', 'produk');
+$dataJasa = ambilData('layanan_semicolon', 'jasa');
 
-$jumlahDataAll= count($dataLayanan);
-$jumlahDataJasa= count($dataJasa);
-$jumlahDataProduk= count($dataProduk);
+$jumlahDataAll = count($dataAll = ambilData('layanan_semicolon', NULL));
+$jumlahDataJasa = count($dataJasa);
+$jumlahDataProduk = count($dataProduk);
+
 
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +42,7 @@ $jumlahDataProduk= count($dataProduk);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <form action="layananSemicolon.php" method="POST">
         <section id="katalogLayanan">
@@ -59,7 +71,7 @@ $jumlahDataProduk= count($dataProduk);
                                     search
                                 </span>
                             </button>
-                            <input type="search" name="searchDataInput" id="searchDataInput" placeholder="Cari produk dan layanan...">
+                            <input type="search" name="searchDataInput" id="searchDataInput" placeholder="Cari dengan tipe...">
                         </div>
                         <ul>
                             <li>
@@ -71,7 +83,7 @@ $jumlahDataProduk= count($dataProduk);
                                 </button>
                             </li>
                             <li>
-                                <button type="submit" name="LayananJasaFilter" id="LayananJasaFilter" class="buttonFilter" value="jasa">
+                                <button type="submit" name="btnFilter" id="LayananJasaFilter" class="buttonFilter" value="jasa">
                                     Jasa
                                     <div class="container__jumlahData">
                                         <h4><?= $jumlahDataJasa ?></h4>
@@ -79,9 +91,9 @@ $jumlahDataProduk= count($dataProduk);
                                 </button>
                             </li>
                             <li>
-                                <button type="submit" name="LayananBarangFilter" id="LayananBarangFilter" class="buttonFilter" value="produk">
+                                <button type="submit" name="btnFilter" id="LayananBarangFilter" class="buttonFilter" value="produk">
                                     Produk
-                                      <div class="container__jumlahData">
+                                    <div class="container__jumlahData">
                                         <h4><?= $jumlahDataProduk ?></h4>
                                     </div>
                                 </button>
@@ -163,7 +175,7 @@ $jumlahDataProduk= count($dataProduk);
                                     <tr>
                                         <td>
                                             <?php if (isset($dataL['foto_layanan'])): ?>
-                                                <img src="uploads/<?php $dataL['foto_layanan'] ?>" alt="Foto Barang">
+                                                <img src="uploads/<?= $dataL['foto_layanan'] ?>" alt="Foto Barang">
                                             <?php else: ?>
                                                 <img src="assets/pp__illustrasi-register-removebg-preview.png" alt="Foto Barang">
                                             <?php endif; ?>
@@ -227,9 +239,17 @@ $jumlahDataProduk= count($dataProduk);
         const btnInsertData = document.querySelectorAll('#tambahLayananBtn')
         btnInsertData.forEach((btnIn) => {
             btnIn.addEventListener('click', () => {
-                window.location.href='inputProduk.php'
+                window.location.href = 'inputProduk.php'
+            })
+        })
+        const buttonFilter = document.querySelectorAll('.buttonFilter')
+        buttonFilter.forEach((btn,i)=>{
+            btn.addEventListener('clik',()=>{
+                btn.classList.remove('btnFiltAktf')
+                buttonFilter[i].classList.add('btnFiltAktf')
             })
         })
     </script>
 </body>
+
 </html>

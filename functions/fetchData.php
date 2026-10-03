@@ -5,15 +5,15 @@ function ambilData($tabel, $keyword)
     global $conn;
     $arrData = [];
     $query = '';
-    if ($keyword) {
-        $query = "SELECT * FROM {$tabel} WHERE tipe = '$keyword'";
+    if (isset($keyword)) {
+        $query = "SELECT * FROM {$tabel} WHERE tipe = '{$keyword}'";
     } else {
         $query = "SELECT * FROM {$tabel}";
     }
     $result = mysqli_query($conn, $query);
 
     while ($dataAmbil = mysqli_fetch_assoc($result)) {
-        if ($dataAmbil) {
+        if (!empty($dataAmbil) && isset($dataAmbil)) {
             $arrData[] = $dataAmbil;
         }
     }
@@ -30,8 +30,6 @@ function insertData($tabel, $data, $files)
     $satuanLayanan = $data['satuanLayanan'];
     $hargaLayanan = $data['hargaLayanan'];
     $stokLayanan = $data['inputLayananStok'];
-
-
     if (isset($files)) {
         $files = $_FILES['fotoBarangFile'];
         if ($files['type'] !== 'image/jpg' && $files['type'] !== 'image/jpeg' && $files['type'] !== 'image/png') {
@@ -64,6 +62,45 @@ function insertData($tabel, $data, $files)
     <script>
     alert('Data layanan berhasil dimasukkan')
     </script>";
+    }
+    return $message;
+}
+
+function searchData($tabel, $keyword)
+{
+    global $conn;
+    $arrSearchData = [];
+    $query = "SELECT * FROM `$tabel` WHERE tipe LIKE '%$keyword%' OR nama_layanan LIKE '%$keyword%' ";
+    $result = mysqli_query($conn, $query);
+
+    while ($dataSearch = mysqli_fetch_assoc($result)) {
+        if ($dataSearch) {
+            $arrSearchData[] = $dataSearch;
+        }
+    }
+    return $arrSearchData;
+}
+
+function deleteData($tabel, $id)
+{
+    global $conn;
+    $message = '';
+    $queryDelete = "DELETE FROM `$tabel` WHERE id_layanan = '{$id}'";
+    $resultDel= mysqli_query($conn,$queryDelete);
+
+    if (mysqli_affected_rows($conn) >=0) {
+        $message = '
+   <script>
+   alert("Data berhasil dihapus")
+   </script>
+    ';
+    }
+    else{
+        $message = '
+   <script>
+   alert("Data tidak berhasil dihapus")
+   </script>
+    ';
     }
     return $message;
 }

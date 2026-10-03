@@ -97,10 +97,14 @@
   font-size: var(--fs-sm);
   color: var(--text-primary);
 }
-#semuaLayananFilter{
-   background-color: rgba(87, 185, 244, 0.1);
+.buttonFilter.btnFiltAktf{
+    background-color: rgba(87, 185, 244, 0.1);
   border: 1px solid rgba(87, 185, 244, 1);
 }
+/* #semuaLayananFilter{
+   background-color: rgba(87, 185, 244, 0.1);
+  border: 1px solid rgba(87, 185, 244, 1);
+} */
 #semuaLayananFilter .container__jumlahData{
    background-color: rgba(87, 185, 244, 0.8);
      color: white;
