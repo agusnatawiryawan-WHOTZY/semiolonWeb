@@ -1,6 +1,6 @@
 <?php
 require 'functions/fetchData.php';
-  $inputQuery='';
+$inputQuery = '';
 if (isset($_POST['btnTambahLayanan'])) {
     if (isset($_FILES['fotoBarangFile'])) {
         $inputQuery = insertData('layanan_semicolon', $_POST, $_FILES['fotoBarangFile']);
@@ -35,10 +35,13 @@ if (isset($_POST['btnTambahLayanan'])) {
 
 <body>
 
-    <form action="inputProduk.php" method="POST" enctype="multipart/form-data">
-        <?php include 'layout/navTopMobile.php'; ?>
-        <section id="inputProduk">
-            <?php include 'layout/navSide.php' ?>
+    <?php include 'layout/navTopMobile.php'; ?>
+<form action="inputProduk.php" method="POST" enctype="multipart/form-data" >
+    <section id="inputProduk">
+        <?php include 'layout/navSide.php' ?>
+
+        
+
             <div class="container__inputProdukRigth">
                 <div class="container__headerInputRigth">
                     <div class="container__textHeaderRigth">
@@ -252,7 +255,7 @@ if (isset($_POST['btnTambahLayanan'])) {
                 </div>
             </div>
             <?php include 'layout/navBottom.php' ?>
-    </form>
+        </form>
     </section>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script>

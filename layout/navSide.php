@@ -13,7 +13,7 @@
                     <h5>ADMINISTRASI</h5>
                 </li>
                 <li>
-                    <button id="dashboard" class="buttonNavDeks">
+                    <button type="button" id="dashboard" class="buttonNavDeks">
                         <span class="material-symbols-rounded">
                             home
                         </span>
@@ -21,7 +21,7 @@
                     </button>
                 </li>
                 <li>
-                    <button id="layananBarang" class="buttonNavDeks">
+                    <button type="button" id="layananBarang" class="buttonNavDeks">
                         <span class="material-symbols-rounded">
                             work
                         </span>
@@ -29,7 +29,7 @@
                     </button>
                 </li>
                 <li>
-                    <button id="transaksi" class="buttonNavDeks">
+                    <button type="button" id="transaksi" class="buttonNavDeks">
                         <span class="material-symbols-rounded">
                             request_quote
                         </span>
@@ -37,7 +37,7 @@
                     </button>
                 </li>
                 <li>
-                    <button id="pengeluaran" class="buttonNavDeks">
+                    <button type="button" id="pengeluaran" class="buttonNavDeks">
                         <span class="material-symbols-rounded">
                             payments
                         </span>
@@ -46,7 +46,7 @@
                 </li>
 
                 <li>
-                    <button id="laporanUnit" class="buttonNavDeks">
+                    <button type="button" id="laporanUnit" class="buttonNavDeks">
                         <span class="material-symbols-rounded">
                             bar_chart
                         </span>
@@ -58,13 +58,13 @@
         </nav>
     </div>
     <div class="container__navDeksBot">
-        <button id="setting" class="buttonNavDeks">
+        <button type="button" id="setting" class="buttonNavDeks">
             <span class="material-symbols-rounded">
                 settings
             </span>
             <h4>Setting</h4>
         </button>
-        <button id="keluar" class="buttonNavDeks">
+        <button type="button" id="keluar" class="buttonNavDeks">
             <span class="material-symbols-rounded">
                 logout
             </span>

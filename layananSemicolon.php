@@ -1,7 +1,9 @@
 <?php
 require 'functions/fetchData.php';
-$dataLayanan =ambilData('layanan_semicolon', NULL);
+$isFilterAktif = 'semua';
+$dataLayanan = ambilData('layanan_semicolon', NULL);
 if (isset($_POST['btnFilter'])) {
+    $isFilterAktif = $_POST['btnFilter'];
     $dataLayanan = ambilData('layanan_semicolon', $_POST['btnFilter']);
 }
 if (isset($_POST['tambahLayananBtn'])) {
@@ -13,7 +15,7 @@ if (isset($_POST['searchDataBtn'])) {
 }
 if (isset($_POST['btnHapusLayanan'])) {
     $deleteData = deleteData('layanan_semicolon', $_POST['btnHapusLayanan']);
-    $dataLayanan =ambilData('layanan_semicolon', NULL);
+    $dataLayanan = ambilData('layanan_semicolon', NULL);
     echo $deleteData;
 }
 $dataProduk = ambilData('layanan_semicolon', 'produk');
@@ -46,13 +48,15 @@ $jumlahDataProduk = count($dataProduk);
 <body>
     <form action="layananSemicolon.php" method="POST">
         <section id="katalogLayanan">
-
+           
             <?php include 'layout/navSide.php' ?>
             <?php include 'layout/navTopMobile.php' ?>
 
             <div class="container__rigthLayanan">
+                 
                 <div class="container__headLayanan">
                     <div class="container__judulLayanan">
+                        
                         <div class="container__contentJudul">
                             <h2>Produk & Layanan</h2>
                             <p>Kelola produk dan layanan yang tersedia di Unit Produksi Semicolon.</p>
@@ -75,25 +79,25 @@ $jumlahDataProduk = count($dataProduk);
                         </div>
                         <ul>
                             <li>
-                                <button type="submit" name="semuaLayananFilter" id="semuaLayananFilter" class="buttonFilter">
+                                <button type="submit" name="semuaLayananFilter" id="semuaLayananFilter" class="buttonFilter <?= $isFilterAktif == 'semua' ? "btnFiltAktf" : '' ?>">
                                     Semua
-                                    <div class="container__jumlahData">
+                                    <div class="container__jumlahData <?= $isFilterAktif == 'semua' ? 'aktfDataCount' : '' ?>">
                                         <h4><?= $jumlahDataAll ?></h4>
                                     </div>
                                 </button>
                             </li>
                             <li>
-                                <button type="submit" name="btnFilter" id="LayananJasaFilter" class="buttonFilter" value="jasa">
+                                <button type="submit" name="btnFilter" id="LayananJasaFilter" class="buttonFilter <?= $isFilterAktif == 'jasa' ? "btnFiltAktf" : '' ?>" value="jasa">
                                     Jasa
-                                    <div class="container__jumlahData">
+                                    <div class="container__jumlahData <?= $isFilterAktif == 'jasa' ? 'aktfDataCount' : '' ?>">
                                         <h4><?= $jumlahDataJasa ?></h4>
                                     </div>
                                 </button>
                             </li>
                             <li>
-                                <button type="submit" name="btnFilter" id="LayananBarangFilter" class="buttonFilter" value="produk">
+                                <button type="submit" name="btnFilter" id="LayananBarangFilter" class="buttonFilter <?= $isFilterAktif == 'produk' ? "btnFiltAktf" : '' ?>" value="produk">
                                     Produk
-                                    <div class="container__jumlahData">
+                                    <div class="container__jumlahData <?= $isFilterAktif == 'produk' ? 'aktfDataCount' : '' ?>">
                                         <h4><?= $jumlahDataProduk ?></h4>
                                     </div>
                                 </button>
@@ -242,13 +246,13 @@ $jumlahDataProduk = count($dataProduk);
                 window.location.href = 'inputProduk.php'
             })
         })
-        const buttonFilter = document.querySelectorAll('.buttonFilter')
-        buttonFilter.forEach((btn,i)=>{
-            btn.addEventListener('clik',()=>{
-                btn.classList.remove('btnFiltAktf')
-                buttonFilter[i].classList.add('btnFiltAktf')
-            })
-        })
+        // const buttonFilter = document.querySelectorAll('.buttonFilter')
+        // buttonFilter.forEach((btn,i)=>{
+        //     btn.addEventListener('click',()=>{
+        //         btn.classList.remove('btnFiltAktf')
+        //         buttonFilter[i].classList.add('btnFiltAktf')
+        //     })
+        // })
     </script>
 </body>
 
