@@ -80,16 +80,16 @@
     </div>
 </aside>
 <script>
-     const btnNavDeksSide = document.querySelectorAll('.buttonNavDeks')
-        btnNavDeksSide.forEach((btnNav, i) => {
-            btnNav.addEventListener('click', () => {
-                const aktifEl = document.querySelector('.buttonNavDeks.deksNavActive')
-                if (aktifEl) {
-                    aktifEl.classList.remove('deksNavActive')
-                    btnNavDeksSide[i].classList.add('deksNavActive')
-                } else {
-                    btnNavDeksSide[i].classList.add('deksNavActive')
-                }
-            })
+    const btnNavDeksSide = document.querySelectorAll('.buttonNavDeks')
+    btnNavDeksSide.forEach((btnNav, i) => {
+        btnNav.addEventListener('click', () => {
+            const aktifEl = document.querySelector('.buttonNavDeks.deksNavActive')
+            if (aktifEl) {
+                aktifEl.classList.remove('deksNavActive')
+                btnNavDeksSide[i].classList.add('deksNavActive')
+            } else {
+                btnNavDeksSide[i].classList.add('deksNavActive')
+            }
         })
+    })
 </script>

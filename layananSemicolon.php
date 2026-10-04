@@ -1,10 +1,11 @@
 <?php
 require 'functions/fetchData.php';
+session_start();
 $isFilterAktif = 'semua';
-$dataLayanan = ambilData('layanan_semicolon', NULL);
+$dataLayanan = ambilData('layanan_semicolon', NULL,NULL);
 if (isset($_POST['btnFilter'])) {
     $isFilterAktif = $_POST['btnFilter'];
-    $dataLayanan = ambilData('layanan_semicolon', $_POST['btnFilter']);
+    $dataLayanan = ambilData('layanan_semicolon', $_POST['btnFilter'],NULL);
 }
 if (isset($_POST['tambahLayananBtn'])) {
     header('location:inputProduk.php');
@@ -15,13 +16,21 @@ if (isset($_POST['searchDataBtn'])) {
 }
 if (isset($_POST['btnHapusLayanan'])) {
     $deleteData = deleteData('layanan_semicolon', $_POST['btnHapusLayanan']);
-    $dataLayanan = ambilData('layanan_semicolon', NULL);
+    $dataLayanan = ambilData('layanan_semicolon', NULL,NULL);
     echo $deleteData;
 }
-$dataProduk = ambilData('layanan_semicolon', 'produk');
-$dataJasa = ambilData('layanan_semicolon', 'jasa');
+if(isset($_POST['buttonEditLayanan'])){
+    $_SESSION['idEdit']= $_POST['buttonEditLayanan'];
+    echo "
+    <script>
+    window.location.href ='editLayanan.php'
+    </script>
+    ";
+}
+$dataProduk = ambilData('layanan_semicolon', 'produk',NULL);
+$dataJasa = ambilData('layanan_semicolon', 'jasa',NULL);
 
-$jumlahDataAll = count($dataAll = ambilData('layanan_semicolon', NULL));
+$jumlahDataAll = count($dataAll = ambilData('layanan_semicolon', NULL,NULL));
 $jumlahDataJasa = count($dataJasa);
 $jumlahDataProduk = count($dataProduk);
 
@@ -236,7 +245,7 @@ $jumlahDataProduk = count($dataProduk);
                     </div>
                 </div>
             </div>
-            <?php include 'layout/navBottom.php' ?>
+           
         </section>
     </form>
     <script>

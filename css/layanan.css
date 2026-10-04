@@ -287,18 +287,8 @@ td {
   font-size: var(--fs-sm);
   font-weight: 500;
 }
-@media (min-width: 50rem) {
-  .container__navMobile {
-    display: none;
-  }
-  .container__navMobileTop {
-    display: none;
-  }
-}
+
 @media (max-width: 50rem) {
-  #navDesktop {
-    display: none;
-  }
   #katalogLayanan {
     grid-template-columns: 1fr;
     padding: 5rem 0;
@@ -311,13 +301,6 @@ td {
   }
 }
 @media (max-width: 34rem) {
-  .container__navMobile {
-    left: 0.2rem;
-    right: 0.2rem;
-  }
-  .container__navMobile ul {
-    gap: 0.5rem;
-  }
   #katalogLayanan {
     padding-top: 3rem;
     padding-bottom: 5rem;

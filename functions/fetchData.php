@@ -1,13 +1,16 @@
 <?php
 $conn = mysqli_connect('localhost', 'root', '', 'semicolon_project');
-function ambilData($tabel, $keyword)
+function ambilData($tabel, $keyword,$idUpdate)
 {
     global $conn;
     $arrData = [];
     $query = '';
     if (isset($keyword)) {
         $query = "SELECT * FROM {$tabel} WHERE tipe = '{$keyword}'";
-    } else {
+    }elseif(isset($idUpdate)){
+        $query = "SELECT * FROM `$tabel` WHERE id_layanan = {$idUpdate}";
+    }
+     else {
         $query = "SELECT * FROM {$tabel}";
     }
     $result = mysqli_query($conn, $query);
